@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Измерение температуры</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body class="camera-screen">
+
+    <main class="camera-page">
+
+        <!-- Верхняя панель -->
+        <header class="camera-topbar">
+
+            <a
+                href="{{ back }}"
+                class="camera-back"
+                aria-label="Вернуться назад"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M19 12H5"></path>
+                    <path d="m12 19-7-7 7-7"></path>
+                </svg>
+            </a>
+
+            <div class="camera-product">
+                {{ product_name }}<br><small>{{ norm }}</small>
+            </div>
+
+        </header>
+
+        <!-- Область камеры -->
+        <section class="camera-container" aria-label="Камера">
+
+            <video
+                id="cameraVideo"
+                autoplay
+                playsinline
+                muted
+            ></video>
+
+            <!-- Красная рамка -->
+            <div class="camera-overlay" aria-hidden="true">
+                <div class="camera-target"></div>
+            </div>
+
+            <!-- Сообщение камеры -->
+            <div
+                id="cameraMessage"
+                class="camera-message"
+                role="status"
+                aria-live="polite"
+            >
+                Нажмите «Включить камеру»
+            </div>
+
+        </section>
+
+        <!-- Нижняя панель -->
+        <div class="camera-controls">
+
+            <button
+                type="button"
+                id="startCamera"
+                class="camera-start-button"
+            >
+                Включить камеру
+            </button>
+
+            <button
+                type="button"
+                id="takePhoto"
+                class="camera-capture-button"
+                aria-label="Сделать снимок"
+                disabled
+            >
+                <span class="camera-shutter"></span>
+            </button>
+
+            <form id="photoForm" class="camera-upload" enctype="multipart/form-data" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="hidden" name="request_key" value="{{ request_key }}">
+                <label for="uploadPhoto" class="camera-start-button">Загрузить фото</label>
+                <input id="uploadPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" class="camera-file" aria-label="Загрузить фото">
+            </form>
+        </div>
+
+        <!-- Холст для снимка -->
+        <canvas id="photoCanvas" hidden></canvas>
+
+        <!-- Предпросмотр -->
+        <div id="photoPreview" class="photo-preview" hidden>
+
+            <div class="photo-preview-content">
+
+                <h2>Проверьте снимок</h2>
+
+                <img
+                    id="capturedImage"
+                    alt="Фото дисплея пирометра"
+                >
+
+                <p id="photoStatus" role="status" aria-live="polite"></p>
+                <button type="button" class="camera-retake-button" id="toggleDisplay" aria-pressed="false" hidden>Увеличить дисплей</button>
+                <label id="manualField" hidden>
+                    Температура на дисплее, °C
+                    <input id="manualTemperature" inputmode="decimal" autocomplete="off" placeholder="Например, −18,5">
+                </label>
+                <button type="button" class="camera-retake-button" id="recognizePhoto">Распознать</button>
+                <button
+                    type="button"
+                    id="retakePhoto"
+                    class="camera-retake-button"
+                >
+                    Другой снимок
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/camera.js', v=camera_script_version) }}"></script>
+
+</body>
+</html>

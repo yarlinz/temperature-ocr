@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Авторизация — Контроль температуры</title>
+
+    <!-- Основные стили -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Стили страницы авторизации -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <p class="auth-brand">Кондитерская.ру</p>
+
+        <h1 class="auth-title">Добро пожаловать!</h1>
+
+        <p class="auth-description">
+            Войдите в систему контроля температуры продукции
+        </p>
+
+        <form class="auth-form" action="/login" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label for="full-name">ФИО сотрудника</label>
+
+            <input
+                class="input-field"
+                type="text"
+                id="full-name"
+                name="full_name"
+                placeholder="Введите ФИО полностью"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Пароль</label>
+
+            <input
+                class="input-field"
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Введите пароль"
+                autocomplete="current-password"
+                required
+            >
+
+            {% if error %}
+                <p class="auth-error" role="alert">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+            <button class="auth-submit" type="submit">
+                Войти в систему
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Система контроля температуры продукции
+        </p>
+
+    </main>
+
+</body>
+</html>

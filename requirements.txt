@@ -1,0 +1,5 @@
+Flask>=3.1,<4
+Pillow>=11,<14
+rapidocr-onnxruntime==1.2.3
+pillow-heif>=1.0,<2
+tzdata

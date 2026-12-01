@@ -1,0 +1,210 @@
+
+/* ==========================================
+   ЭКРАН АВТОРИЗАЦИИ
+========================================== */
+
+body.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 30px 20px;
+
+    background-color: #F5F6F8;
+    color: #202B38;
+}
+
+.auth-page .auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 38px 28px;
+
+    background: #FFFFFF;
+    border: 1px solid #DFE5EB;
+    border-radius: 24px;
+
+    box-shadow: 0 12px 35px rgba(32, 43, 56, 0.06);
+}
+
+/* Логотип */
+
+.auth-page .auth-brand {
+    margin: 0 0 42px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.8px;
+
+    color: #34465C;
+    text-align: center;
+}
+
+/* Заголовок */
+
+.auth-page .auth-title {
+    margin: 0 0 14px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+
+    text-align: center;
+}
+
+.auth-page .auth-description {
+    max-width: 320px;
+    margin: 0 0 38px;
+
+    color: #788595;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+/* Форма */
+
+.auth-page .auth-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.auth-page .auth-form label {
+    margin-bottom: 10px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #34465C;
+}
+
+.auth-page .input-field {
+    width: 100%;
+    min-height: 56px;
+    margin-bottom: 24px;
+    padding: 15px 16px;
+
+    border: 1px solid #DFE5EB;
+    border-radius: 14px;
+
+    background: #F8FAFC;
+    color: #202B38;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.auth-page .input-field:focus {
+    border-color: #34465C;
+    box-shadow: 0 0 0 3px rgba(52, 70, 92, 0.10);
+}
+
+.auth-page .input-field::placeholder {
+    color: #9AA5B1;
+}
+
+/* Ошибка */
+
+.auth-page .auth-error {
+    margin: -8px 0 18px;
+
+    color: #D64C4C;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Кнопка */
+
+.auth-page .auth-submit {
+    width: 100%;
+    min-height: 60px;
+    padding: 16px 20px;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #34465C;
+    color: #FFFFFF;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 20px rgba(52, 70, 92, 0.15);
+
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.auth-page .auth-submit:hover {
+    background: #27384B;
+}
+
+.auth-page .auth-submit:active {
+    transform: scale(0.98);
+}
+
+/* Нижняя подпись */
+
+.auth-page .auth-footer {
+    margin: 34px 0 0;
+
+    color: #9AA5B1;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 480px) {
+
+    body.auth-page {
+        padding: 20px 16px;
+    }
+
+    .auth-page .auth-container {
+        padding: 32px 20px;
+        border-radius: 20px;
+    }
+
+    .auth-page .auth-brand {
+        font-size: 33px;
+        margin-bottom: 36px;
+    }
+
+    .auth-page .auth-title {
+        font-size: 22px;
+    }
+
+    .auth-page .auth-description {
+        font-size: 13px;
+        margin-bottom: 30px;
+    }
+
+    .auth-page .input-field {
+        min-height: 54px;
+    }
+}

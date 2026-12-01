@@ -1,0 +1,1606 @@
+
+/* ======================================
+   КОНТРОЛЬ ТЕМПЕРАТУРЫ
+====================================== */
+
+:root {
+    --color-background: #F5F6F8;
+    --color-cream: #DCE3EB;
+    --color-brown: #34465C;
+    --color-brown-dark: #202B38;
+    --color-muted: #788595;
+    --color-border: #DFE5EB;
+    --color-green: #4D9560;
+    --color-red: #D94B4B;
+    --radius-card: 20px;
+    --radius-button: 14px;
+    --shadow-card: 0 4px 16px rgba(32, 43, 56, 0.05);
+}
+
+/* общие настройки */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--color-brown-dark);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--color-background);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900'%3E%3Cpath d='M900 -100 C1100 100 1250 50 1500 300' fill='none' stroke='%23B8C6D6' stroke-width='2' opacity='0.6'/%3E%3Cpath d='M950 -120 C1150 80 1300 30 1550 280' fill='none' stroke='%23D0DAE5' stroke-width='2' opacity='0.7'/%3E%3Cpath d='M-100 650 C200 550 250 850 550 950' fill='none' stroke='%23B8C6D6' stroke-width='2' opacity='0.6'/%3E%3Cpath d='M-120 700 C180 600 230 900 530 1000' fill='none' stroke='%23D0DAE5' stroke-width='2' opacity='0.7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* общий контейнер */
+
+.page {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 28px 22px 115px;
+    background: transparent;
+}
+
+.page-title {
+    margin: 12px 0 10px;
+    color: var(--color-brown-dark);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.page-subtitle {
+    margin: 0 0 28px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--color-muted);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: var(--color-brown);
+}
+
+/* ======================================
+   ГЛАВНАЯ СТРАНИЦА
+====================================== */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+    min-height: calc(100vh - 98px);
+    min-height: calc(100dvh - 98px);
+    margin: 0 auto;
+    padding: 24px 22px;
+}
+
+/* дата и заголовок */
+
+.home-page .welcome {
+    padding: 0;
+    margin: 0 0 6px;
+    text-align: center;
+}
+
+.home-date {
+    margin: 0 0 8px;
+    color: #788595;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.home-page .welcome .page-title {
+    margin: 0;
+    color: #202B38;
+    font-family: "Montserrat", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.7px;
+}
+
+/* ФИО и должность */
+
+.home-page .employee-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: 0 0 18px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.home-page .employee-divider {
+    width: 48px;
+    height: 2px;
+    margin: 6px auto 8px;
+    background: #B8C6D6;
+    border-radius: 2px;
+}
+
+.home-page .employee-info-name {
+    color: #202B38;
+    font-family: "Montserrat", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-page .employee-info-position {
+    color: #607F9D;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* основные кнопки */
+
+.operation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+}
+
+.operation-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    padding: 18px 24px;
+    border: 1px solid #34465C;
+    border-radius: 18px;
+    background: #34465C;
+    color: #FFFFFF;
+    box-shadow: 0 8px 22px rgba(52, 70, 92, 0.14);
+    font-family: "Montserrat", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.operation-button:hover {
+    background: #27384B;
+    box-shadow: 0 12px 26px rgba(52, 70, 92, 0.20);
+    transform: translateY(-2px);
+}
+
+.operation-button:active {
+    transform: scale(0.98);
+}
+
+.operation-text {
+    flex: 1;
+    text-align: left;
+}
+
+.operation-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    margin-left: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.13);
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+}
+
+/* выход из аккаунта */
+
+.logout-form {
+    width: 100%;
+    max-width: 440px;
+    margin: 16px auto 0;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 58px;
+    padding: 16px;
+    background: #FFFFFF;
+    color: #34465C;
+    border: 1px solid #DFE5EB;
+    border-radius: 15px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #EDF2F7;
+}
+
+.logout-button svg {
+    flex-shrink: 0;
+}
+
+/* ======================================
+   НИЖНЯЯ НАВИГАЦИЯ
+====================================== */
+
+.bottom-nav {
+    position: fixed;
+    z-index: 10;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 98px;
+    padding: 12px 16px
+             calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid #DFE5EB;
+    backdrop-filter: blur(12px);
+}
+
+.nav-button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 180px;
+    min-width: 0;
+    min-height: 60px;
+    padding: 12px 16px;
+    border: 1px solid #DFE5EB;
+    border-radius: 16px;
+    background: #F2F5F8;
+    color: #34465C;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.nav-button svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.nav-button-active {
+    background: #34465C;
+    border-color: #34465C;
+    color: #FFFFFF;
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+}
+
+/* ======================================
+   АВТОРИЗАЦИЯ
+====================================== */
+
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 390px;
+    padding: 34px 26px;
+    border: 1px solid var(--color-border);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: #EDF1F5;
+    font-size: 46px;
+}
+
+.auth-brand,
+.welcome-brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    text-transform: none;
+    color: #34465C;
+    text-align: center;
+}
+
+.auth-brand {
+    margin: 0 0 24px;
+}
+
+.auth-title {
+    margin: 0 0 12px;
+    color: var(--color-brown-dark);
+    font-size: 25px;
+}
+
+.auth-description {
+    margin: 0 0 28px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+.auth-form label {
+    margin-top: 6px;
+    color: var(--color-brown);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.input-field {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    outline: none;
+    background: #FFFFFF;
+    color: var(--color-brown-dark);
+}
+
+.input-field:focus {
+    border-color: #9DADC0;
+    box-shadow: 0 0 0 3px rgba(157, 173, 192, 0.18);
+}
+
+.auth-form .input-field {
+    min-height: 50px;
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    border: none;
+    border-radius: var(--radius-button);
+    background: var(--color-brown);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.auth-submit:hover {
+    background: var(--color-brown-dark);
+}
+
+.auth-submit:active {
+    transform: scale(0.98);
+}
+
+.auth-error {
+    min-height: 0;
+    margin: 0;
+    color: var(--color-red);
+    font-size: 13px;
+}
+
+.auth-footer {
+    margin: 28px 0 0;
+    color: var(--color-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ======================================
+   ПРОМЕЖУТОЧНЫЙ ЭКРАН
+====================================== */
+
+.welcome-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px;
+}
+
+.welcome-container {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    animation: welcomeFadeIn 1s ease;
+}
+
+.welcome-icon {
+    margin-bottom: 20px;
+    font-size: 70px;
+    animation: welcomeFloat 2.5s ease-in-out infinite;
+}
+
+.welcome-brand {
+    margin-bottom: 28px;
+}
+
+.welcome-title {
+    margin-bottom: 18px;
+    color: var(--color-brown);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.welcome-name {
+    margin-bottom: 10px;
+    color: var(--color-brown-dark);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.welcome-position {
+    margin-bottom: 45px;
+    color: var(--color-muted);
+    font-size: 16px;
+}
+
+.loading-spinner {
+    width: 45px;
+    height: 45px;
+    margin: 0 auto 20px;
+    border: 4px solid var(--color-border);
+    border-top-color: var(--color-brown);
+    border-radius: 50%;
+    animation: spinnerRotate 1s linear infinite;
+}
+
+.loading-text {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+@keyframes spinnerRotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes welcomeFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes welcomeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ======================================
+   ПРИЕМКА И ОТГРУЗКА
+====================================== */
+
+.products-page {
+    padding-top: 30px;
+    padding-bottom: 140px;
+}
+
+.products-header {
+    margin: 20px 0 35px;
+    text-align: center;
+}
+
+.products-page .page-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.products-page .page-subtitle {
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.product-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.product-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 82px;
+    padding: 20px 24px;
+    background: #FFFFFF;
+    border: 1px solid #DFE5EB;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(32, 43, 56, 0.06);
+    color: var(--color-brown-dark);
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+    animation: productFadeIn 0.5s ease both;
+}
+
+.product-card:hover {
+    background: #F8FAFC;
+    border-color: #B8C6D6;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(32, 43, 56, 0.1);
+}
+
+.product-card:active {
+    transform: scale(0.99);
+}
+
+.product-card-name {
+    flex: 1;
+    font-family: "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #202B38;
+}
+
+.product-card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #EDF2F7;
+    color: #34465C;
+    font-family: Arial, sans-serif;
+    font-size: 23px;
+}
+
+.empty-products {
+    padding: 35px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: #FFFFFF;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.product-card:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.product-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.product-card:nth-child(4) {
+    animation-delay: 0.18s;
+}
+
+.product-card:nth-child(5) {
+    animation-delay: 0.24s;
+}
+
+@keyframes productFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================
+   КАМЕРА
+====================================== */
+
+.camera-page {
+    padding-top: 30px;
+    padding-bottom: 120px;
+}
+
+.camera-header {
+    margin: 25px 0 30px;
+    text-align: center;
+}
+
+.camera-header .page-title {
+    font-size: 27px;
+}
+
+.camera-product {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-cream);
+    color: var(--color-brown);
+    font-size: 15px;
+}
+
+.camera-frame,
+.camera-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+    background: #282828;
+}
+
+.camera-container {
+    border: 4px solid var(--color-cream);
+    box-shadow: 0 8px 25px rgba(32, 43, 56, 0.10);
+}
+
+#cameraVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-guide {
+    position: absolute;
+    top: 38%;
+    left: 15%;
+    width: 70%;
+    height: 24%;
+    border: 3px solid var(--color-red);
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+.camera-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.camera-target {
+    width: 75%;
+    height: 28%;
+    border: 3px solid var(--color-red);
+    border-radius: 14px;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.18);
+}
+
+.camera-message {
+    position: absolute;
+    right: 15px;
+    bottom: 20px;
+    left: 15px;
+    color: #FFFFFF;
+    font-size: 14px;
+    text-align: center;
+}
+
+.camera-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.camera-start-button,
+.camera-capture-button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.camera-start-button {
+    background: var(--color-cream);
+    color: var(--color-brown);
+}
+
+.camera-capture-button {
+    background: var(--color-brown);
+    color: #FFFFFF;
+}
+
+.camera-start-button:active,
+.camera-capture-button:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.camera-capture-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.photo-preview {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.photo-preview h2 {
+    margin-bottom: 15px;
+    color: var(--color-brown);
+    font-size: 20px;
+}
+
+.photo-preview img {
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 18px;
+}
+
+/* полноэкранная камера */
+
+body.camera-screen {
+    margin: 0;
+    background: #000000;
+    background-image: none;
+    overflow: hidden;
+}
+
+.camera-screen .camera-page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 520px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+    background: #000000;
+    color: #FFFFFF;
+    overflow: hidden;
+}
+
+.camera-screen .camera-topbar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 72px;
+    padding: 12px 60px;
+    background: #000000;
+}
+
+.camera-screen .camera-back {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #F4F4F4;
+    color: #202B38;
+}
+
+.camera-screen .camera-back svg {
+    width: 21px;
+    height: 21px;
+}
+
+.camera-screen .camera-product {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: #FFFFFF;
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.camera-screen .camera-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    background: #111111;
+}
+
+.camera-screen #cameraVideo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.camera-screen .camera-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.camera-screen .camera-target {
+    width: 52%;
+    max-width: 250px;
+    height: 110px;
+    border: 2px solid #FF3030;
+    border-radius: 2px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.camera-screen .camera-message {
+    position: absolute;
+    right: auto;
+    bottom: 18px;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    transform: translateX(-50%);
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #FFFFFF;
+    font-size: 13px;
+    text-align: center;
+}
+
+.camera-screen .camera-controls {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 132px;
+    margin-top: 0;
+    padding: 18px 20px
+             calc(18px + env(safe-area-inset-bottom));
+    background: #000000;
+}
+
+.camera-screen .camera-start-button {
+    position: absolute;
+    left: 16px;
+    width: auto;
+    max-width: 110px;
+    padding: 10px 12px;
+    border: 1px solid #555555;
+    border-radius: 12px;
+    background: #242424;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.camera-screen .camera-capture-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    border: 4px solid #FFFFFF;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.camera-screen .camera-shutter {
+    display: block;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+.camera-screen .camera-capture-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.camera-screen .camera-capture-button:not(:disabled):active {
+    transform: scale(0.94);
+}
+
+.camera-screen .photo-preview:not([hidden]) {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.94);
+}
+
+.camera-screen .photo-preview[hidden] {
+    display: none;
+}
+
+.camera-screen .photo-preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 22px;
+}
+
+.camera-screen .photo-preview h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.camera-screen #capturedImage {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.camera-screen .camera-retake-button {
+    min-width: 180px;
+    padding: 15px 24px;
+    border: 1px solid #FFFFFF;
+    border-radius: 14px;
+    background: #34465C;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.camera-screen .camera-upload {
+    position: absolute;
+    right: 12px;
+    width: min(28%, 110px);
+}
+
+.camera-screen .camera-upload label {
+    position: static;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+}
+
+.camera-screen .camera-file {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.camera-screen .camera-upload:focus-within { outline: 2px solid #fff; outline-offset: 3px; border-radius: 12px; }
+.camera-screen .photo-preview-content { gap: 12px; max-height: 100%; overflow-y: auto; }
+.camera-screen #capturedImage { max-height: 43dvh; }
+.camera-screen #capturedImage[hidden] { display: none; }
+.camera-screen #photoStatus { margin: 0; text-align: center; }
+.camera-screen #manualTemperature {
+    display: block;
+    min-height: 42px;
+    padding: 8px;
+    margin: 5px auto;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+}
+
+/* ======================================
+   РЕЗУЛЬТАТ ИЗМЕРЕНИЯ
+====================================== */
+
+.result-page {
+    padding-top: 35px;
+    padding-bottom: 120px;
+}
+
+.result-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.result-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    border-radius: 24px;
+    background: var(--color-cream);
+    font-size: 36px;
+}
+
+.result-card,
+.measurement-card {
+    padding: 25px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-card);
+}
+
+.result-card {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.temperature-value {
+    margin: 18px 0;
+    color: var(--color-brown);
+    font-size: 46px;
+    font-weight: 800;
+}
+
+.result-normal {
+    color: var(--color-green);
+    font-weight: 800;
+}
+
+.result-warning {
+    color: var(--color-red);
+    font-weight: 800;
+}
+
+.measurement-product {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.measurement-product span {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.measurement-product strong {
+    color: var(--color-brown);
+    font-size: 20px;
+}
+
+.measurement-temperature {
+    padding: 35px 0;
+    text-align: center;
+}
+
+.measurement-temperature p {
+    margin-bottom: 15px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.temperature-number {
+    color: var(--color-brown);
+    font-size: 54px;
+    font-weight: 700;
+}
+
+.measurement-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.status-success {
+    background: #EAF6E7;
+    color: #3F8737;
+}
+
+.status-error {
+    background: #FDE9E7;
+    color: #D83B35;
+}
+
+.status-icon {
+    font-size: 24px;
+}
+
+.measurement-norm {
+    margin-top: 20px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.result-button-primary,
+.result-button-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.result-button-primary {
+    background: var(--color-brown);
+    color: #FFFFFF;
+}
+
+.result-button-secondary {
+    background: var(--color-cream);
+    color: var(--color-brown);
+}
+
+.result-note {
+    margin-top: 25px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* ======================================
+   ДОПОЛНИТЕЛЬНЫЕ КЛАССЫ
+====================================== */
+
+.brand-name {
+    margin: 0 0 28px;
+    color: #34465C;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    font-style: italic;
+    font-weight: 400;
+    text-align: center;
+}
+
+.brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.brand-logo-name {
+    color: #202B38;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.brand-logo-line {
+    width: 42px;
+    height: 3px;
+    border-radius: 3px;
+    background: #8FA6BF;
+}
+
+.home-note {
+    margin-top: 18px;
+    color: var(--color-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ======================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНА
+====================================== */
+
+@media (max-width: 480px) {
+    body {
+        background-size: auto 100%;
+        background-position: center;
+    }
+
+    .home-page {
+        padding: 20px 20px;
+    }
+
+    .home-page .welcome .page-title {
+        font-size: 28px;
+    }
+
+    .home-page .employee-info-name {
+        font-size: 16px;
+    }
+
+    .home-page .employee-info {
+        margin-bottom: 16px;
+    }
+
+    .operation-button {
+        min-height: 72px;
+        padding: 16px 20px;
+        font-size: 16px;
+    }
+
+    .operation-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 23px;
+    }
+
+    .bottom-nav {
+        gap: 10px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .nav-button {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        min-height: 60px;
+        padding: 10px 12px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .nav-button svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .products-page {
+        padding-top: 25px;
+    }
+
+    .products-page .page-title {
+        font-size: 24px;
+    }
+
+    .product-card {
+        min-height: 76px;
+        padding: 17px 18px;
+    }
+
+    .product-card-name {
+        font-size: 15px;
+    }
+
+    .product-card-arrow {
+        width: 32px;
+        height: 32px;
+        font-size: 21px;
+    }
+
+    .temperature-number {
+        font-size: 46px;
+    }
+
+    .measurement-card {
+        padding: 22px 16px;
+    }
+
+    .measurement-status {
+        font-size: 14px;
+    }
+
+    .welcome-title {
+        font-size: 26px;
+    }
+
+    .welcome-name {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        font-size: 60px;
+    }
+
+    .camera-screen .camera-topbar {
+        min-height: 64px;
+    }
+
+    .camera-screen .camera-controls {
+        min-height: 118px;
+    }
+
+    .camera-screen .camera-target {
+        height: 90px;
+    }
+
+    .camera-screen .camera-capture-button {
+        width: 72px;
+        height: 72px;
+    }
+
+    .camera-screen .camera-shutter {
+        width: 54px;
+        height: 54px;
+    }
+
+    .auth-brand,
+    .welcome-brand {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 360px) {
+    .page {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .home-page .welcome .page-title {
+        font-size: 26px;
+    }
+
+    .operation-button {
+        font-size: 15px;
+    }
+
+    .auth-container {
+        padding: 28px 20px;
+    }
+
+    .auth-title {
+        font-size: 22px;
+    }
+}
+
+/* низкие экраны */
+
+@media (max-height: 650px) {
+    .home-page {
+        justify-content: flex-start;
+        min-height: calc(100dvh - 98px);
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .home-page .employee-info {
+        margin-bottom: 12px;
+    }
+}
+
+/* уменьшение анимаций */
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-container,
+    .welcome-icon,
+    .loading-spinner,
+    .product-card {
+        animation: none;
+    }
+}
+
+/* ======================================
+   ГЛАВНАЯ — ОТСТУПЫ КАК НА АВТОРИЗАЦИИ
+====================================== */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100dvh - 98px);
+    padding: 24px 22px;
+}
+
+/* дата и заголовок */
+
+.home-page .welcome {
+    margin: 0 0 24px;
+    padding: 0;
+    text-align: center;
+}
+
+.home-page .home-date {
+    margin: 0 0 16px;
+}
+
+.home-page .welcome .page-title {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+/* ФИО и должность */
+
+.home-page .employee-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 38px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.home-page .employee-divider {
+    width: 48px;
+    height: 2px;
+    margin: 0 auto 8px;
+    background: #B8C6D6;
+}
+
+.home-page .employee-info-name {
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.home-page .employee-info-position {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* кнопки */
+
+.home-page .operation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+}
+
+.home-page .logout-form {
+    margin: 26px auto 0;
+}
+
+/* небольшие экраны */
+
+@media (max-width: 480px) {
+    .home-page {
+        padding: 20px;
+    }
+
+    .home-page .welcome .page-title {
+        font-size: 28px;
+    }
+
+    .home-page .employee-info {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-height: 650px) {
+    .home-page {
+        justify-content: flex-start;
+    }
+}

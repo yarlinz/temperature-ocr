@@ -1,0 +1,17 @@
+.venv/
+.mobile-pilot/
+.public-demo/
+__pycache__/
+*.pyc
+uploads/
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.db-journal
+.env
+.env.*
+data/raw/
+data/evaluation/
+data/dataset.csv

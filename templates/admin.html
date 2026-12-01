@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} — Контроль температуры</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<main class="page admin-page">
+    {% if section == "home" %}
+    <a class="back-link" href="{{ url_for('главная') }}">← На главную</a>
+    {% elif section == "employee" %}
+    <a class="back-link" href="{{ url_for('сотрудники') }}">← К сотрудникам</a>
+    {% elif section != "password" %}
+    <a class="back-link" href="{{ url_for('admin') }}">← Панель администратора</a>
+    {% endif %}
+    <h1 class="page-title">{{ title }}</h1>
+    {% if error %}<p role="alert" class="admin-error">{{ error }}</p>{% endif %}
+
+    {% macro csrf() %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% endmacro %}
+
+    {% if section == "home" %}
+    <nav class="operation-list" aria-label="Администрирование">
+        <a class="operation-button" href="{{ url_for('сотрудники') }}">Сотрудники</a>
+        <a class="operation-button" href="{{ url_for('нормативы') }}">Продукты и нормативы</a>
+        <a class="operation-button" href="{{ url_for('календарь') }}">Все измерения</a>
+        <a class="operation-button" href="{{ url_for('журнал') }}">Журнал действий</a>
+    </nav>
+    {% elif section == "employees" %}
+    <a class="admin-button" href="{{ url_for('редактировать_сотрудника') }}">Добавить сотрудника</a>
+    <ul class="admin-list">
+        {% for employee in rows %}
+        <li><a href="{{ url_for('редактировать_сотрудника', employee_id=employee.id) }}">{{ employee.фио }}</a>
+            <span>{{ employee.должность }} · {{ role_names[employee.роль] }} · {{ "Активен" if employee.активен else "Заблокирован" }}</span></li>
+        {% endfor %}
+    </ul>
+    {% elif section == "employee" %}
+    <form class="admin-form" method="post" action="{{ url_for('редактировать_сотрудника', employee_id=employee.id) if employee else url_for('редактировать_сотрудника') }}">
+        {{ csrf() }}
+        <label>ФИО<input name="full_name" value="{{ employee.фио if employee else '' }}" maxlength="160" required></label>
+        <label>Должность<input name="position" value="{{ employee.должность if employee else '' }}" maxlength="100" required></label>
+        <label>Роль<select name="role">
+            {% for role, name in role_names.items() %}<option value="{{ role }}" {{ 'selected' if employee and employee.роль == role }}>{{ name }}</option>{% endfor %}
+        </select></label>
+        {% if employee %}
+        <label class="admin-check"><input name="active" type="checkbox" value="1" {{ 'checked' if employee.активен }}> Активная учётная запись</label>
+        {% else %}
+        <label>Временный пароль<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+        {% endif %}
+        <button type="submit" class="admin-button">Сохранить</button>
+    </form>
+    {% if employee %}
+    <form class="admin-form" method="post" action="{{ url_for('сбросить_пароль', employee_id=employee.id) }}">
+        {{ csrf() }}
+        <h2>Сброс пароля</h2>
+        <label>Новый временный пароль<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+        <button type="submit" class="admin-button">Установить временный пароль</button>
+    </form>
+    {% endif %}
+    {% elif section == "standards" %}
+    {% macro standard_form(product=None) %}
+    <form class="admin-form" method="post">
+        {{ csrf() }}
+        {% if product %}<input type="hidden" name="product_id" value="{{ product.id }}">{% endif %}
+        <label>Продукт<input name="product" value="{{ product.название if product else '' }}" maxlength="160" required></label>
+        <label>Операция<select name="operation">
+            <option value="Приемка">Приёмка</option>
+            <option value="Отгрузка" {{ 'selected' if product and product.операция == 'Отгрузка' }}>Отгрузка</option>
+        </select></label>
+        <div class="admin-bounds">
+            <label>Не ниже, °C<input name="lower" value="{{ product.lower if product and product.lower is not none else '' }}" inputmode="decimal"></label>
+            <label>Не выше, °C<input name="upper" value="{{ product.upper if product and product.upper is not none else '' }}" inputmode="decimal"></label>
+        </div>
+        <button type="submit" class="admin-button">Сохранить</button>
+    </form>
+    {% endmacro %}
+    <details class="admin-details"><summary>Добавить продукт</summary>{{ standard_form() }}</details>
+    {% for product in rows %}
+    <details class="admin-details"><summary>{{ product.название }} · {{ "Приёмка" if product.операция == "Приемка" else "Отгрузка" }}</summary>{{ standard_form(product) }}</details>
+    {% endfor %}
+    {% elif section == "audit" %}
+    <ul class="admin-list">
+        {% for row in rows %}
+        <li><strong>{{ row.действие }} · {{ row.объект }} №{{ row.id_объекта }}</strong>
+            <span>{{ row.фио }} · {{ row.дата_и_время }} UTC</span>
+            <span>{{ row.описание }}</span></li>
+        {% else %}<li>В журнале пока нет записей.</li>{% endfor %}
+    </ul>
+    {% elif section == "password" %}
+    <p>Установите постоянный пароль для доступа к приложению.</p>
+    <form class="admin-form" method="post">
+        {{ csrf() }}
+        <label>Новый пароль<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+        <label>Повторите пароль<input name="confirm" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+        <button type="submit" class="admin-button">Сменить пароль</button>
+    </form>
+    <form method="post" action="{{ url_for('logout') }}">
+        {{ csrf() }}<button type="submit" class="logout-button">Выйти</button>
+    </form>
+    {% endif %}
+</main>
+</body>
+</html>

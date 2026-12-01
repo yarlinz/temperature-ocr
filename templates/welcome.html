@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Добро пожаловать — Контроль температуры</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/welcome.css') }}"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body class="employee-welcome-screen">
+
+    <main class="welcome-page">
+
+        <div class="welcome-container">
+
+            <p class="welcome-brand">
+                Кондитерская.ру
+            </p>
+
+            <div class="welcome-success-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="m8 12 2.5 2.5L16 9"></path>
+                </svg>
+            </div>
+
+            <h1 class="welcome-title">
+                Добро пожаловать!
+            </h1>
+
+            <h2 class="welcome-name">
+                {{ full_name }}
+            </h2>
+
+            <p class="welcome-position">
+                {{ position }}
+            </p>
+
+            <div class="loading-spinner"
+                 role="status"
+                 aria-label="Загрузка">
+            </div>
+
+            <p class="loading-text">
+                Подготавливаем рабочее пространство...
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+        setTimeout(function () {
+            window.location.href = "{{ url_for('главная') }}";
+        }, 3000);
+    </script>
+
+</body>
+</html>

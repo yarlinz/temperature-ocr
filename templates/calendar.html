@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Календарь — Контроль температуры</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/calendar.css', v=asset_versions['css/calendar.css']) }}">
+</head>
+
+<body class="calendar-screen">
+
+    <main class="calendar-page" data-records-url="{{ url_for('данные_календаря') }}" data-today="{{ today }}">
+
+        <header class="calendar-header">
+            <a href="{{ url_for('главная') }}"
+               class="calendar-back"
+               aria-label="На главную">
+                ←
+            </a>
+
+            <span class="calendar-year" id="calendarYear"></span>
+        </header>
+
+        <section class="calendar-main">
+
+            <div class="calendar-month-heading">
+                <h1 id="calendarMonth"></h1>
+
+                <div class="calendar-month-controls">
+                    <button id="previousMonth"
+                            type="button"
+                            aria-label="Предыдущий месяц">‹</button>
+
+                    <button id="nextMonth"
+                            type="button"
+                            aria-label="Следующий месяц">›</button>
+                </div>
+            </div>
+
+            <details class="calendar-summary" id="monthSummary">
+                <summary class="calendar-summary-button" id="summaryTitle">Сводка за месяц</summary>
+                <div class="calendar-summary-body">
+                    <p id="summaryLoadStatus" class="calendar-empty" role="status">Загружаем сводку…</p>
+                    <div id="summaryContent" hidden>
+                        <p id="summaryAnnouncement" class="calendar-sr-only" role="status"></p>
+                        <p id="summaryNoFilters" class="calendar-empty" hidden>Выберите приёмку или отгрузку в фильтре под календарём.</p>
+                        <table class="calendar-summary-table" id="summaryTable" aria-labelledby="summaryTitle">
+                            <thead>
+                                <tr><th scope="col">Операция</th><th scope="col">Всего</th><th scope="col">В норме</th><th scope="col">С отклонением</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr data-summary-row="receiving">
+                                    <th scope="row">Приёмка</th><td></td><td></td><td></td>
+                                </tr>
+                                <tr data-summary-row="shipping">
+                                    <th scope="row">Отгрузка</th><td></td><td></td><td></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr data-summary-row="total">
+                                    <th scope="row">Итого</th><td></td><td></td><td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </details>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+                <span>Пн</span>
+                <span>Вт</span>
+                <span>Ср</span>
+                <span>Чт</span>
+                <span>Пт</span>
+                <span>Сб</span>
+                <span>Вс</span>
+            </div>
+
+            <div id="calendarGrid"
+                 class="calendar-grid"
+                 aria-label="Календарь на месяц">
+            </div>
+
+        </section>
+
+        <section class="calendar-filters">
+            <h2>Фильтр</h2>
+
+            <label class="calendar-filter">
+                <span>
+                    <i class="filter-line filter-line-receiving"></i>
+                    Температура приёмки
+                </span>
+
+                <input type="checkbox"
+                       id="filterReceiving"
+                       checked>
+            </label>
+
+            <label class="calendar-filter">
+                <span>
+                    <i class="filter-line filter-line-shipping"></i>
+                    Температура отгрузки
+                </span>
+
+                <input type="checkbox"
+                       id="filterShipping"
+                       checked>
+            </label>
+        </section>
+
+        <section class="calendar-records"
+                 aria-labelledby="recordsTitle">
+
+            <div class="calendar-records-header">
+                <h2 id="recordsTitle">Измерения за день</h2>
+                <span id="recordsCount"></span>
+            </div>
+
+            <p id="calendarStatus" role="status"></p>
+            <div id="recordsList"></div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+
+        <a href="{{ url_for('главная') }}" class="nav-button">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m3 10 9-7 9 7"></path>
+                <path d="M5 9v12h14V9"></path>
+                <path d="M9 21v-7h6v7"></path>
+            </svg>
+            <span>Главная</span>
+        </a>
+
+        <a href="#" class="nav-button nav-button-active"
+           aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M7 3v4"></path>
+                <path d="M17 3v4"></path>
+                <path d="M3 10h18"></path>
+            </svg>
+            <span>Календарь</span>
+        </a>
+
+    </nav>
+
+    <script src="{{ url_for('static', filename='js/calendar.js', v=asset_versions['js/calendar.js']) }}"></script>
+</body>
+</html>

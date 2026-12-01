@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Результат измерения — Контроль температуры</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/result.css') }}"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body class="measurement-result-screen">
+
+    <main class="result-page">
+
+        <header class="result-header">
+            <p class="result-brand">Кондитерская.ру</p>
+            <h1 class="result-heading">Результат измерения</h1>
+        </header>
+
+        <section
+            class="result-display {{ 'status-success' if ok else 'status-error' }}"
+            id="resultStatus"
+            aria-labelledby="resultStatusText"
+        >
+
+            <!-- Место для фотографии пирометра -->
+            {% if record['фотография'] %}<div class="result-photo-background" id="resultPhotoBackground"
+                 style="background-image: url('{{ url_for('фото_измерения', measurement_id=record['id']) }}')"></div>{% endif %}
+
+            <div class="result-content">
+
+                <p class="result-product-label">Продукт</p>
+
+                <h2 class="result-product" id="resultProduct">
+                    {{ record.product }}
+                </h2>
+
+                <p class="result-temperature-label">
+                    {{ "Температура введена вручную" if record["источник_температуры"] == "manual" else "Распознанная температура" }}
+                </p>
+
+                <div class="result-temperature" id="resultTemperature">
+                    {{ temperature }} °C
+                </div>
+
+                <div class="result-status-symbol" aria-hidden="true">
+                    <svg class="result-check" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2.5" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M5 12.5 10 17l9-10"></path>
+                    </svg>
+
+                    <svg class="result-cross" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2.5" stroke-linecap="round">
+                        <path d="M6 6 18 18M18 6 6 18"></path>
+                    </svg>
+                </div>
+
+                <p class="result-status-text" id="resultStatusText">
+                    {{ "Температура в норме" if ok else "Температура вне нормы" }}
+                </p>
+
+                <p class="result-norm" id="resultNorm">
+                    Допустимая температура {{ norm }}
+                </p>
+
+                <p class="result-warning">
+                    {{ record["корректировка"] or "Температура не соответствует нормативу." }}
+                    Сообщите ответственному сотруднику.
+                </p>
+
+            </div>
+
+        </section>
+
+        <div class="result-actions">
+
+            {% if can_repeat %}
+            <a class="result-button-secondary" href="{{ url_for('камера', product_id=record['id_продукта']) }}">Повторить измерение</a>
+            {% endif %}
+
+            <a
+                href="{{ url_for('главная') }}"
+                class="result-button-primary"
+            >
+                На главную
+            </a>
+
+        </div>
+
+        <p class="result-note">
+            {{ record["операция"] }} · {{ when }}{% if record.employee %} · {{ record.employee }}{% endif %}
+            {% if record["фотография"] %}<br><a href="{{ url_for('фото_измерения', measurement_id=record['id']) }}">Открыть фотографию</a>{% endif %}
+        </p>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+
+        <a href="{{ url_for('главная') }}" class="nav-button">
+            <svg viewBox="0 0 24 24" width="21" height="21"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7"></path>
+                <path d="M5 9v12h14V9"></path>
+                <path d="M9 21v-7h6v7"></path>
+            </svg>
+            <span>Главная</span>
+        </a>
+
+        <a href="{{ url_for('календарь') }}" class="nav-button">
+            <svg viewBox="0 0 24 24" width="21" height="21"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M7 3v4M17 3v4M3 10h18"></path>
+            </svg>
+            <span>Календарь</span>
+        </a>
+
+    </nav>
+
+</body>
+</html>

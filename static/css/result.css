@@ -1,0 +1,272 @@
+
+/* ==========================================
+   ЭКРАН РЕЗУЛЬТАТА ИЗМЕРЕНИЯ
+========================================== */
+
+body.measurement-result-screen {
+    margin: 0;
+    background-color: #F5F6F8;
+    color: #202B38;
+}
+
+.measurement-result-screen .result-page {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 30px 20px 140px;
+}
+
+/* Шапка */
+
+.measurement-result-screen .result-header {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.measurement-result-screen .result-brand {
+    margin: 0 0 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-style: italic;
+    color: #34465C;
+}
+
+.measurement-result-screen .result-heading {
+    margin: 0;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #202B38;
+}
+
+/* Основная карточка */
+
+.measurement-result-screen .result-display {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 430px;
+    border: 1px solid #DFE5EB;
+    border-radius: 24px;
+
+    background: #FFFFFF;
+    box-shadow: 0 8px 28px rgba(32, 43, 56, 0.07);
+}
+
+.measurement-result-screen .result-photo-background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-color: #F1F4F7;
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0.22;
+    filter: blur(7px);
+    transform: scale(1.08);
+}
+
+.measurement-result-screen .result-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 430px;
+    padding: 34px 20px;
+
+    text-align: center;
+}
+
+.measurement-result-screen .result-product-label,
+.measurement-result-screen .result-temperature-label {
+    margin: 0 0 9px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #788595;
+}
+
+.measurement-result-screen .result-product {
+    margin: 0 0 32px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #202B38;
+}
+
+.measurement-result-screen .result-temperature {
+    margin-bottom: 18px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: clamp(42px, 12vw, 60px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.15;
+
+    color: #202B38;
+}
+
+/* Статус */
+
+.measurement-result-screen .result-status-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 94px;
+    height: 94px;
+    margin: 4px 0 18px;
+
+    border-radius: 50%;
+}
+
+.measurement-result-screen .result-status-symbol svg {
+    width: 54px;
+    height: 54px;
+}
+
+.measurement-result-screen .status-success .result-status-symbol {
+    background: #E3F5EA;
+    color: #229653;
+}
+
+.measurement-result-screen .status-error .result-status-symbol {
+    background: #FDE8E8;
+    color: #D83D3D;
+}
+
+.measurement-result-screen .status-success .result-cross,
+.measurement-result-screen .status-error .result-check {
+    display: none;
+}
+
+.measurement-result-screen .result-status-text {
+    margin: 0 0 12px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.measurement-result-screen .status-success .result-status-text {
+    color: #229653;
+}
+
+.measurement-result-screen .status-error .result-status-text {
+    color: #D83D3D;
+}
+
+.measurement-result-screen .result-norm {
+    margin: 0;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #788595;
+}
+
+/* Предупреждение при превышении нормы */
+
+.measurement-result-screen .result-warning {
+    display: none;
+    max-width: 290px;
+    margin: 20px 0 0;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    color: #D83D3D;
+}
+
+.measurement-result-screen .status-error .result-warning {
+    display: block;
+}
+
+/* Кнопки */
+
+.measurement-result-screen .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.measurement-result-screen .result-button-primary,
+.measurement-result-screen .result-button-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 58px;
+    padding: 15px 20px;
+
+    border-radius: 16px;
+
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.measurement-result-screen .result-button-primary {
+    border: 1px solid #34465C;
+    background: #34465C;
+    color: #FFFFFF;
+}
+
+.measurement-result-screen .result-button-secondary {
+    border: 1px solid #DFE5EB;
+    background: #FFFFFF;
+    color: #34465C;
+}
+
+.measurement-result-screen .result-button-primary:active,
+.measurement-result-screen .result-button-secondary:active {
+    transform: scale(0.99);
+}
+
+.measurement-result-screen .result-note {
+    margin: 22px 0 0;
+
+    color: #9AA5B1;
+    font-family: "Montserrat", "Segoe UI", sans-serif;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 480px) {
+    .measurement-result-screen .result-brand {
+        font-size: 32px;
+    }
+
+    .measurement-result-screen .result-heading {
+        font-size: 21px;
+    }
+
+    .measurement-result-screen .result-display,
+    .measurement-result-screen .result-content {
+        min-height: 400px;
+    }
+
+    .measurement-result-screen .result-status-symbol {
+        width: 82px;
+        height: 82px;
+    }
+}

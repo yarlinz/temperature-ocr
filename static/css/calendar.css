@@ -1,0 +1,368 @@
+
+/* Календарь — общий экран */
+
+body.calendar-screen {
+    background: #fff;
+    background-image: none;
+}
+
+.calendar-page {
+    width: 100%;
+    max-width: 520px;
+    min-height: calc(100dvh - 104px);
+    margin: 0 auto;
+    padding: 20px 20px calc(124px + env(safe-area-inset-bottom));
+    color: #202B38;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Верхняя часть */
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.calendar-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #F2F5F8;
+    color: #34465C;
+    text-decoration: none;
+    font-size: 26px;
+}
+
+.calendar-year {
+    font-size: 15px;
+    font-weight: 600;
+    color: #788595;
+}
+
+/* Месяц */
+
+.calendar-month-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.calendar-month-heading h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.calendar-month-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar-month-controls button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #DFE5EB;
+    border-radius: 50%;
+    background: #fff;
+    color: #34465C;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Сетка */
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-weekdays {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E7EBF0;
+}
+
+.calendar-weekdays span {
+    text-align: center;
+    color: #788595;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calendar-grid {
+    margin-bottom: 30px;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 74px;
+    padding: 14px 2px 8px;
+    border: 0;
+    border-bottom: 1px solid #EEF1F4;
+    background: transparent;
+    color: #202B38;
+    font: inherit;
+    cursor: pointer;
+}
+
+.calendar-day:disabled {
+    cursor: default;
+}
+
+.calendar-day-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.calendar-day.selected .calendar-day-number {
+    background: #34465C;
+    color: #fff;
+}
+
+.calendar-day.today:not(.selected) .calendar-day-number {
+    outline: 1px solid #34465C;
+}
+
+.calendar-day-markers {
+    display: flex;
+    gap: 3px;
+    min-height: 4px;
+}
+
+.calendar-marker {
+    display: block;
+    width: 17px;
+    height: 4px;
+    border-radius: 4px;
+}
+
+.calendar-marker.receiving,
+.filter-line-receiving {
+    background: #F17D86;
+}
+
+.calendar-marker.shipping,
+.filter-line-shipping {
+    background: #A7BFF4;
+}
+
+/* Фильтры */
+
+.calendar-filters {
+    padding: 8px 0 24px;
+    border-bottom: 1px solid #E7EBF0;
+}
+
+.calendar-filters h2,
+.calendar-records h2 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.calendar-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.calendar-filter > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-line {
+    display: inline-block;
+    width: 23px;
+    height: 5px;
+    border-radius: 4px;
+}
+
+.calendar-filter input {
+    width: 20px;
+    height: 20px;
+    accent-color: #34465C;
+}
+
+/* Сводка за текущий месяц */
+
+.calendar-summary {
+    margin: 0 0 18px;
+    border: 1px solid #E1E7EF;
+    border-radius: 16px;
+    background: #F7F9FC;
+}
+
+.calendar-summary-button {
+    padding: 12px 15px;
+    font-weight: 700;
+    color: #233B52;
+    cursor: pointer;
+    border-radius: 15px;
+}
+
+.calendar-summary-button:focus-visible { outline: 2px solid #34465C; outline-offset: 3px; }
+.calendar-summary[open] .calendar-summary-button { border-bottom: 1px solid #E1E7EF; }
+.calendar-summary-body { padding: 2px 12px 10px; }
+
+.calendar-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.calendar-summary-table th,
+.calendar-summary-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #E1E7EF;
+}
+
+.calendar-summary-table thead th {
+    color: #536378;
+    font-size: 12px;
+}
+
+.calendar-summary-table th:first-child { text-align: left; }
+.calendar-summary-table tbody th { font-weight: 600; }
+.calendar-summary-table tfoot th,
+.calendar-summary-table tfoot td { border-bottom: 0; font-weight: 700; }
+.calendar-summary-table td:last-child { color: #A83640; }
+.calendar-summary .calendar-empty { margin: 0; padding: 5px; }
+
+.calendar-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Измерения */
+
+.calendar-records {
+    padding-top: 26px;
+}
+
+.calendar-records-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#recordsCount {
+    font-size: 12px;
+    color: #788595;
+}
+
+.calendar-record {
+    display: flex;
+    color: inherit;
+    text-decoration: none;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #EEF1F4;
+}
+
+.calendar-record-line {
+    align-self: stretch;
+    width: 4px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.calendar-record-line.receiving {
+    background: #F17D86;
+}
+
+.calendar-record-line.shipping {
+    background: #A7BFF4;
+}
+
+.calendar-record-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.calendar-record-name {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.calendar-record-meta {
+    margin-top: 5px;
+    font-size: 12px;
+    color: #788595;
+}
+
+.calendar-record-temperature {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.calendar-record-temperature.ok {
+    color: #39834B;
+}
+
+.calendar-record-temperature.bad {
+    color: #D64C4C;
+}
+
+.calendar-empty {
+    padding: 22px 0;
+    color: #788595;
+    font-size: 14px;
+}
+
+/* Телефон */
+
+@media (max-width: 480px) {
+    .calendar-page {
+        padding-top: 18px;
+        padding-inline: 16px;
+    }
+
+    .calendar-month-heading h1 {
+        font-size: 31px;
+    }
+
+    .calendar-day {
+        min-height: 66px;
+        padding-top: 11px;
+    }
+
+    .calendar-day-number {
+        width: 29px;
+        height: 29px;
+        font-size: 14px;
+    }
+
+    .calendar-marker {
+        width: 13px;
+    }
+}
