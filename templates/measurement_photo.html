@@ -1,0 +1,14 @@
+<dialog class="result-photo-viewer" id="measurementPhotoViewer" aria-labelledby="measurementPhotoTitle">
+    <header>
+        <h2 id="measurementPhotoTitle">Фотография замера</h2>
+        <form method="dialog">
+            <button class="result-photo-close" type="submit" aria-label="Закрыть фотографию" autofocus>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </form>
+    </header>
+    <p id="measurementPhotoStatus" role="status">Загружаем фотографию…</p>
+    <img id="measurementPhotoImage" alt="Снимок дисплея термометра" hidden>
+</dialog>
+<script src="{{ url_for('static', filename='js/result_photo.js') }}" defer></script>

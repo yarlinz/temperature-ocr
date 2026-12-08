@@ -49,8 +49,8 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(client.get("/").status_code, 302)
         self.assertEqual(client.get("/login").status_code, 200)
         response = self.post(client, "/login", {"full_name": role, "password": password})
-        self.assertEqual(response.location, "/welcome")
-        self.assertLess(client.get("/welcome").status_code, 400)
+        self.assertEqual(response.location, "/")
+        self.assertEqual(client.get("/", follow_redirects=True).status_code, 200)
         return client
 
     def post(self, client, url, fields):
@@ -62,6 +62,14 @@ class WorkflowTest(unittest.TestCase):
         store, tech, purchase, admin = map(self.sign_in, self.roles)
         for route in ["/", "/приемка", "/отгрузка", "/calendar"]:
             self.assertEqual(store.get(route).status_code, 200)
+        store_home = store.get("/").get_data(as_text=True)
+        self.assertIn('id="cameraVideo"', store_home)
+        self.assertIn('id="scanNavigation"', store_home)
+        self.assertIn('id="productPicker"', store_home)
+        self.assertNotIn('aria-pressed="true"', store_home)
+        self.assertNotIn('href="/admin"', store_home)
+        self.assertIn('href="/admin"', admin.get("/").get_data(as_text=True))
+        self.assertNotIn('id="cameraVideo"', tech.get("/").get_data(as_text=True))
         calendar = tech.get("/calendar")
         self.assertIn("no-store", calendar.headers["Cache-Control"])
         self.assertIn('id="monthSummary"', calendar.get_data(as_text=True))
@@ -76,6 +84,7 @@ class WorkflowTest(unittest.TestCase):
         camera_page = store.get("/camera/9")
         self.assertIn("no-store", camera_page.headers["Cache-Control"])
         page = camera_page.get_data(as_text=True)
+        self.assertRegex(page, r'data-action="/camera/9"\s+data-norm="[^"]+"\s+aria-pressed="true"')
         self.assertRegex(page, r"/static/js/camera\.js\?v=[0-9a-f]{16}")
         key = re.search('name="request_key" value="([^"]+)', page)[1]
 
@@ -101,7 +110,9 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(response.status_code, 201)
         url = response.json["url"]
         self.assertEqual(measure("-10").json["url"], url)
-        self.assertEqual(tech.get(url).status_code, 200)
+        result_page = tech.get(url)
+        self.assertEqual(result_page.status_code, 200)
+        self.assertIn('id="measurementPhotoViewer"', result_page.get_data(as_text=True))
         with tech.get(url + "/photo") as photo_response:
             self.assertEqual(photo_response.status_code, 200)
             self.assertEqual(photo_response.mimetype, "image/jpeg")
@@ -114,6 +125,7 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(len(initial), 1)
         self.assertTrue(initial[0]["ok"])
         self.assertEqual(initial[0]["url"], url)
+        self.assertEqual(initial[0]["photo_url"], url + "/photo")
         self.assertEqual(self.post(admin, "/admin/standards", {
             "product_id": "9", "product": "Другое название", "operation": "Отгрузка", "upper": "-20",
         }).status_code, 302)
@@ -141,7 +153,7 @@ class WorkflowTest(unittest.TestCase):
         response = self.post(employee, "/change-password", {
             "password": "permanent-password", "confirm": "permanent-password",
         })
-        self.assertEqual(response.location, "/welcome")
+        self.assertEqual(response.location, "/")
         self.assertEqual(employee.get("/").status_code, 200)
         logout = self.post(employee, "/logout", {})
         self.assertEqual(logout.location, "/login")

@@ -16,13 +16,41 @@ const manualField = document.getElementById("manualField");
 const manualInput = document.getElementById("manualTemperature");
 const toggleDisplay = document.getElementById("toggleDisplay");
 
+const workspace = document.getElementById("scanWorkspace");
+const productPicker = document.getElementById("productPicker");
+const openProductPicker = document.getElementById("openProductPicker");
+const selectedName = document.getElementById("scanSelectedName");
+const scanNorm = document.getElementById("scanNorm");
+const scanHint = document.getElementById("scanHint");
+const previewProduct = document.getElementById("previewProduct");
+const navigation = document.getElementById("scanNavigation");
+const navigationButton = document.getElementById("openNavigation");
+
 let cameraStream = null;
+let cameraRequest = 0;
+let cameraReady = false;
+let selectedProduct = productPicker.querySelector('[aria-pressed="true"]');
 let photo = null;
 let previewUrl = null;
 let needsPreview = false;
 let cameraRegion = null;
 let originalPreview = null;
 let displayPreview = null;
+
+function updateProduct() {
+    const selected = Boolean(selectedProduct);
+    if (selected) {
+        form.action = selectedProduct.dataset.action;
+        selectedName.textContent = selectedProduct.querySelector("span").textContent;
+        scanNorm.textContent = "Норма: " + selectedProduct.dataset.norm;
+    } else {
+        form.removeAttribute("action");
+    }
+    scanNorm.hidden = !selected;
+    scanHint.hidden = selected;
+    photoButton.disabled = !selected || !cameraReady;
+    upload.disabled = !selected;
+}
 
 function showDisplayZoom(zoomed) {
     if (toggleDisplay) {
@@ -34,6 +62,7 @@ function showDisplayZoom(zoomed) {
 }
 
 function showPhoto(file, region = null) {
+    if (!selectedProduct) return;
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     photo = file;
     cameraRegion = region;
@@ -48,64 +77,56 @@ function showPhoto(file, region = null) {
     manualInput.value = "";
     manualField.hidden = true;
     recognizeButton.textContent = "Распознать";
+    previewProduct.textContent = selectedName.textContent;
     photoPreview.hidden = false;
+    workspace.inert = true;
     recognizeButton.focus();
 }
 
 // Включение камеры
 async function startCamera() {
-    photoButton.disabled = true;
+    stopCamera();
+    const requestId = cameraRequest;
+    startButton.hidden = true;
+    cameraMessage.textContent = "Подключаем камеру…";
 
     try {
         if (!navigator.mediaDevices?.getUserMedia) {
-            throw new Error("Камера недоступна в этом браузере");
+            throw new Error("Камера недоступна");
         }
-
-        // Останавливаем предыдущий поток
-        if (cameraStream) {
-            cameraStream.getTracks().forEach(track => track.stop());
-            cameraStream = null;
-        }
-
-        cameraMessage.textContent = "Подключение камеры...";
-        cameraMessage.hidden = false;
-
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-                facingMode: { ideal: "environment" }
-            },
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
             audio: false
         });
-
-        video.srcObject = cameraStream;
+        if (requestId !== cameraRequest) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+        }
+        cameraStream = stream;
+        video.srcObject = stream;
         await video.play();
-
-        photoButton.disabled = false;
-
-        cameraMessage.textContent =
-            "Поместите показание температуры в красную рамку";
-
-        // Кнопка ручного запуска больше не нужна
-        startButton.hidden = true;
-
+        if (requestId !== cameraRequest) return;
+        cameraReady = true;
+        workspace.classList.add("camera-live");
+        cameraMessage.textContent = "Поместите дисплей термометра в рамку";
+        updateProduct();
     } catch (error) {
-        console.error("Ошибка камеры:", error);
-
-        cameraMessage.textContent =
-            "Не удалось включить камеру. Проверьте разрешения браузера.";
-
-        cameraMessage.hidden = false;
+        if (requestId !== cameraRequest) return;
+        stopCamera();
+        cameraMessage.textContent = error.name === "NotAllowedError"
+            ? "Разрешите камеру в браузере или загрузите фото"
+            : "Камера недоступна. Можно загрузить готовое фото";
         startButton.hidden = false;
-        photoButton.disabled = true;
     }
 }
 
 // Создание снимка
 function takePhoto() {
-    if (!cameraStream || !video.videoWidth) {
+    if (photoButton.disabled || !video.videoWidth) {
         return;
     }
 
+    const capturedProduct = selectedProduct;
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
 
@@ -132,13 +153,16 @@ function takePhoto() {
         clamp((frameBox.right - startX) / width), clamp((frameBox.bottom - startY) / height)
     ];
     canvas.toBlob(file => {
-        if (file) showPhoto(file, region);
+        if (file && capturedProduct === selectedProduct && !navigation.open && !productPicker.open) {
+            showPhoto(file, region);
+        }
     }, "image/jpeg", 0.93);
 }
 
 // Повторная фотография
 function retakePhoto() {
     photoPreview.hidden = true;
+    workspace.inert = false;
     capturedImage.removeAttribute("src");
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     photo = null;
@@ -199,17 +223,68 @@ async function submitPhoto() {
 
 // Выключение камеры
 function stopCamera() {
+    cameraRequest += 1;
     if (cameraStream) {
         cameraStream.getTracks().forEach(track => track.stop());
         cameraStream = null;
     }
 
     video.srcObject = null;
-    photoButton.disabled = true;
+    cameraReady = false;
+    workspace.classList.remove("camera-live");
+    updateProduct();
 }
 
 // Обработчики кнопок
 startButton.addEventListener("click", startCamera);
+function positionProductPicker() {
+    const trigger = openProductPicker.getBoundingClientRect();
+    const belowTrigger = Math.max(12, trigger.bottom + 6);
+    const top = window.innerHeight - belowTrigger >= 236 ? belowTrigger : 12;
+    productPicker.style.setProperty("--picker-top", top + "px");
+    productPicker.style.setProperty("--picker-left", trigger.left + "px");
+    productPicker.style.setProperty("--picker-width", trigger.width + "px");
+}
+
+openProductPicker.addEventListener("click", () => {
+    positionProductPicker();
+    productPicker.showModal();
+    openProductPicker.setAttribute("aria-expanded", "true");
+    selectedProduct?.focus();
+});
+productPicker.addEventListener("close", () => {
+    openProductPicker.setAttribute("aria-expanded", "false");
+});
+window.addEventListener("resize", () => {
+    if (productPicker.open) positionProductPicker();
+});
+productPicker.addEventListener("click", event => {
+    const choice = event.target.closest(".scan-product-choice");
+    if (choice) {
+        selectedProduct?.setAttribute("aria-pressed", "false");
+        selectedProduct = choice;
+        selectedProduct.setAttribute("aria-pressed", "true");
+        updateProduct();
+        productPicker.close();
+    } else if (event.target === productPicker) {
+        const {left, right, top, bottom} = productPicker.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+            productPicker.close();
+        }
+    }
+});
+navigationButton.addEventListener("click", () => {
+    navigation.showModal();
+    navigationButton.setAttribute("aria-expanded", "true");
+});
+navigation.addEventListener("close", () => {
+    navigationButton.setAttribute("aria-expanded", "false");
+});
+navigation.addEventListener("click", event => {
+    if (event.target === navigation && event.clientX >= navigation.getBoundingClientRect().right) {
+        navigation.close();
+    }
+});
 photoButton.addEventListener("click", takePhoto);
 retakeButton.addEventListener("click", retakePhoto);
 recognizeButton.addEventListener("click", submitPhoto);
@@ -233,7 +308,11 @@ form.addEventListener("submit", event => {
 
 // Автоматическое включение камеры
 document.addEventListener("DOMContentLoaded", startCamera);
+updateProduct();
 previewSelectedFile();
 
 // Выключаем камеру при уходе со страницы
 window.addEventListener("pagehide", stopCamera);
+window.addEventListener("pageshow", event => {
+    if (event.persisted) startCamera();
+});

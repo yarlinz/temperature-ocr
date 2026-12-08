@@ -12,6 +12,7 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/calendar.css', v=asset_versions['css/calendar.css']) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/measurement_photo.css') }}">
 </head>
 
 <body class="calendar-screen">
@@ -160,6 +161,7 @@
 
     </nav>
 
+    {% include "measurement_photo.html" %}
     <script src="{{ url_for('static', filename='js/calendar.js', v=asset_versions['js/calendar.js']) }}"></script>
 </body>
 </html>

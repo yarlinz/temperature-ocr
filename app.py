@@ -179,7 +179,7 @@ def login():
                 session["session_version"] = сотрудник["версия_сессии"]
                 session.permanent = True
 
-                return redirect(url_for("welcome"))
+                return redirect(url_for("главная"))
 
             история.append(сейчас)
             попытки_входа[адрес] = история
@@ -191,16 +191,14 @@ def login():
 @app.route("/welcome")
 @требуется_вход
 def welcome():
-    return render_template(
-        "welcome.html",
-        full_name=g.сотрудник["фио"],
-        position=g.сотрудник["должность"]
-    )
+    return redirect(url_for("главная"))
 
 
 @app.route("/")
 @требуется_вход
 def главная():
+    if g.сотрудник["роль"] in MEASUREMENT_ROLES:
+        return камера_склада(подключить_базу)
     return render_template(
         "index.html",
         сотрудник=g.сотрудник
@@ -268,7 +266,7 @@ def общие_данные():
     }
 
 
-from measurements import LOCAL_ZONE, register_measurements, migrate
+from measurements import LOCAL_ZONE, MEASUREMENT_ROLES, камера_склада, register_measurements, migrate
 from administration import register_admin
 
 migrate(подключить_базу)

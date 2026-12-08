@@ -220,7 +220,19 @@ function renderRecords() {
 
         info.append(name, meta);
         row.append(line, info, temperature);
-        recordsList.appendChild(row);
+        const entry = document.createElement("div");
+        entry.className = "calendar-record-entry";
+        entry.append(row);
+        if (record.photo_url) {
+            const photo = document.createElement("a");
+            photo.href = record.photo_url;
+            photo.dataset.measurementPhoto = "";
+            photo.className = "calendar-record-photo";
+            photo.textContent = "Фото";
+            photo.setAttribute("aria-label", `Открыть фотографию: ${record.product}, ${record.time}`);
+            entry.append(photo);
+        }
+        recordsList.append(entry);
     }
 }
 

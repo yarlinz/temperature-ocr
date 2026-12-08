@@ -132,9 +132,40 @@ def jpeg_preview(image, max_size):
     return b64encode(buffer.getbuffer()).decode("ascii")
 
 
+CAMERA_SCRIPT = Path(__file__).parent / "static" / "js" / "camera.js"
+CAMERA_VERSION = sha256(CAMERA_SCRIPT.read_bytes()).hexdigest()[:16]
+CAMERA_STYLE = Path(__file__).parent / "static" / "css" / "warehouse.css"
+CAMERA_STYLE_VERSION = sha256(CAMERA_STYLE.read_bytes()).hexdigest()[:16]
+
+
+def камера_склада(connect, selected_id=None):
+    with closing(connect()) as db:
+        rows = db.execute("""
+            SELECT p.id, p.название, p.операция,
+                   n.минимальная_температура AS lower, n.максимальная_температура AS upper
+            FROM Продукты p
+            LEFT JOIN Нормативы_температуры n ON n.id = (
+                SELECT MAX(id) FROM Нормативы_температуры WHERE id_продукта = p.id
+            )
+            WHERE p.операция IN (?, ?)
+            ORDER BY p.id
+        """, tuple(OPERATIONS)).fetchall()
+    groups = {operation: [] for operation in OPERATIONS}
+    for row in rows:
+        groups[row["операция"]].append({
+            "id": row["id"], "name": row["название"],
+            "norm": format_range(row["lower"], row["upper"]),
+        })
+    response = make_response(render_template(
+        "camera.html", groups=groups, selected_id=selected_id,
+        request_key=secrets.token_hex(16), camera_script_version=CAMERA_VERSION,
+        camera_style_version=CAMERA_STYLE_VERSION,
+    ))
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
 def register_measurements(app, connect, roles):
-    camera_script = Path(app.static_folder) / "js" / "camera.js"
-    script_version = sha256(camera_script.read_bytes()).hexdigest()[:16]
 
     @app.route("/camera/<int:product_id>", methods=["GET", "POST"])
     @roles(*MEASUREMENT_ROLES)
@@ -148,14 +179,7 @@ def register_measurements(app, connect, roles):
         if product is None or product["операция"] not in OPERATIONS:
             abort(404)
         if request.method == "GET":
-            response = make_response(render_template(
-                "camera.html", product_name=product["название"],
-                back=url_for(OPERATIONS[product["операция"]]),
-                norm=format_range(product["lower"], product["upper"]),
-                request_key=secrets.token_hex(16), camera_script_version=script_version,
-            ))
-            response.headers["Cache-Control"] = "private, no-store"
-            return response
+            return камера_склада(connect, product_id)
 
         key = request.form.get("request_key", "")
         if not re.fullmatch(r"[a-f0-9]{32}", key):
@@ -321,5 +345,6 @@ def register_measurements(app, connect, roles):
                 "temperature": f'{format_number(row["распознанная_температура"])} °C',
                 "ok": row["результат"] == "норма",
                 "url": url_for("результат", measurement_id=row["id"]),
+                "photo_url": url_for("фото_измерения", measurement_id=row["id"]) if row["фотография"] else None,
             })
         return jsonify(records)

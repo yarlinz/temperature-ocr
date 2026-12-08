@@ -145,7 +145,7 @@ def register_admin(app, connect, roles, login_required):
                     session["employee_id"] = employee["id"]
                     session["session_version"] = employee["версия_сессии"] + 1
                     session.permanent = True
-                    return redirect(url_for("welcome"))
+                    return redirect(url_for("главная"))
                 return redirect(url_for("login"))
             except ValueError as problem:
                 error = str(problem)

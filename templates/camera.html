@@ -1,143 +1,133 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Измерение температуры</title>
-
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
-    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/warehouse.css', v=camera_style_version) }}">
 </head>
-
-<body class="camera-screen">
-
+<body class="camera-screen warehouse">
     <main class="camera-page">
+        <div class="scan-workspace" id="scanWorkspace">
+            <header class="scan-header">
+                <button class="scan-icon" id="openNavigation" type="button" aria-label="Открыть меню"
+                        aria-haspopup="dialog" aria-controls="scanNavigation" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <h1>Измерение температуры</h1>
+            </header>
 
-        <!-- Верхняя панель -->
-        <header class="camera-topbar">
-
-            <a
-                href="{{ back }}"
-                class="camera-back"
-                aria-label="Вернуться назад"
-            >
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                >
-                    <path d="M19 12H5"></path>
-                    <path d="m12 19-7-7 7-7"></path>
-                </svg>
-            </a>
-
-            <div class="camera-product">
-                {{ product_name }}<br><small>{{ norm }}</small>
+            <div class="scan-product">
+                <button class="scan-product-trigger" id="openProductPicker" type="button"
+                        aria-haspopup="dialog" aria-controls="productPicker" aria-expanded="false">
+                    <span>
+                        <span class="scan-product-label">Продукт</span>
+                        <strong id="scanSelectedName">Выберите продукт</strong>
+                    </span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <p id="scanNorm" aria-live="polite" hidden></p>
             </div>
 
-        </header>
+            <section class="camera-container" aria-label="Камера">
+                <video id="cameraVideo" autoplay playsinline muted></video>
+                <div class="camera-overlay" aria-hidden="true"><div class="camera-target"></div></div>
+                <p id="cameraMessage" class="camera-message" role="status">Подключаем камеру…</p>
+            </section>
 
-        <!-- Область камеры -->
-        <section class="camera-container" aria-label="Камера">
-
-            <video
-                id="cameraVideo"
-                autoplay
-                playsinline
-                muted
-            ></video>
-
-            <!-- Красная рамка -->
-            <div class="camera-overlay" aria-hidden="true">
-                <div class="camera-target"></div>
+            <div class="scan-controls">
+                <button type="button" id="startCamera" class="scan-secondary">Включить камеру</button>
+                <button type="button" id="takePhoto" class="scan-primary" disabled>Сделать снимок</button>
+                <form id="photoForm" class="scan-upload" enctype="multipart/form-data" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="request_key" value="{{ request_key }}">
+                    <label class="scan-secondary" for="uploadPhoto">Загрузить фото</label>
+                    <input id="uploadPhoto" name="photo" type="file" class="camera-file" disabled
+                           aria-label="Загрузить фото"
+                           accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">
+                </form>
+                <p id="scanHint">Выберите продукт, чтобы сделать снимок или загрузить фото</p>
             </div>
-
-            <!-- Сообщение камеры -->
-            <div
-                id="cameraMessage"
-                class="camera-message"
-                role="status"
-                aria-live="polite"
-            >
-                Нажмите «Включить камеру»
-            </div>
-
-        </section>
-
-        <!-- Нижняя панель -->
-        <div class="camera-controls">
-
-            <button
-                type="button"
-                id="startCamera"
-                class="camera-start-button"
-            >
-                Включить камеру
-            </button>
-
-            <button
-                type="button"
-                id="takePhoto"
-                class="camera-capture-button"
-                aria-label="Сделать снимок"
-                disabled
-            >
-                <span class="camera-shutter"></span>
-            </button>
-
-            <form id="photoForm" class="camera-upload" enctype="multipart/form-data" method="post">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                <input type="hidden" name="request_key" value="{{ request_key }}">
-                <label for="uploadPhoto" class="camera-start-button">Загрузить фото</label>
-                <input id="uploadPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" class="camera-file" aria-label="Загрузить фото">
-            </form>
         </div>
 
-        <!-- Холст для снимка -->
+        <dialog id="productPicker" class="scan-picker" aria-labelledby="productPickerTitle">
+            <header>
+                <h2 id="productPickerTitle">Выберите продукт</h2>
+                <form method="dialog">
+                    <button class="scan-icon" type="submit" aria-label="Закрыть список продуктов" autofocus>×</button>
+                </form>
+            </header>
+            <div class="scan-picker-groups">
+                {% for operation, products in groups.items() if products %}
+                    <section aria-labelledby="productGroup{{ loop.index }}">
+                        <h3 id="productGroup{{ loop.index }}">{{ 'Приёмка сырья' if operation == 'Приемка' else 'Отгрузка товара' }}</h3>
+                        <ul>
+                            {% for product in products %}
+                                <li>
+                                    <button type="button" class="scan-product-choice"
+                                            data-action="{{ url_for('камера', product_id=product.id) }}"
+                                            data-norm="{{ product.norm }}"
+                                            aria-pressed="{{ 'true' if selected_id == product.id else 'false' }}">
+                                        <span>{{ product.name }}</span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+                                    </button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+                {% else %}
+                    <p>Список продуктов пуст</p>
+                {% endfor %}
+            </div>
+        </dialog>
+
+        <dialog id="scanNavigation" class="scan-drawer" aria-labelledby="scanNavigationTitle">
+            <header>
+                <h2 id="scanNavigationTitle">Меню</h2>
+                <form method="dialog">
+                    <button class="scan-icon" type="submit" aria-label="Закрыть меню">×</button>
+                </form>
+            </header>
+            <nav aria-label="Разделы приложения">
+                <a href="{{ url_for('главная') }}" aria-current="page">Измерение</a>
+                <a href="{{ url_for('календарь') }}">Календарь</a>
+                <a href="{{ url_for('приемка') }}">Приёмка сырья</a>
+                <a href="{{ url_for('отгрузка') }}">Отгрузка товара</a>
+                {% if current_user["роль"] == "admin" %}
+                    <a href="{{ url_for('admin') }}">Администрирование</a>
+                {% endif %}
+            </nav>
+            <footer>
+                <p>{{ current_user["фио"] }}</p>
+                <form action="{{ url_for('logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button class="scan-secondary" type="submit">Выйти</button>
+                </form>
+            </footer>
+        </dialog>
+
         <canvas id="photoCanvas" hidden></canvas>
-
-        <!-- Предпросмотр -->
-        <div id="photoPreview" class="photo-preview" hidden>
-
+        <div id="photoPreview" class="photo-preview" role="dialog" aria-modal="true"
+             aria-labelledby="previewTitle" hidden>
             <div class="photo-preview-content">
-
-                <h2>Проверьте снимок</h2>
-
-                <img
-                    id="capturedImage"
-                    alt="Фото дисплея пирометра"
-                >
-
+                <h2 id="previewTitle">Проверьте снимок</h2>
+                <p id="previewProduct"></p>
+                <img id="capturedImage" alt="Фото дисплея пирометра">
                 <p id="photoStatus" role="status" aria-live="polite"></p>
-                <button type="button" class="camera-retake-button" id="toggleDisplay" aria-pressed="false" hidden>Увеличить дисплей</button>
+                <button type="button" class="scan-secondary" id="toggleDisplay" aria-pressed="false" hidden>Увеличить дисплей</button>
                 <label id="manualField" hidden>
                     Температура на дисплее, °C
                     <input id="manualTemperature" inputmode="decimal" autocomplete="off" placeholder="Например, −18,5">
                 </label>
-                <button type="button" class="camera-retake-button" id="recognizePhoto">Распознать</button>
-                <button
-                    type="button"
-                    id="retakePhoto"
-                    class="camera-retake-button"
-                >
-                    Другой снимок
-                </button>
-
+                <button type="button" class="scan-primary" id="recognizePhoto">Распознать</button>
+                <button type="button" class="scan-secondary" id="retakePhoto">Другой снимок</button>
             </div>
-
         </div>
-
     </main>
-
     <script src="{{ url_for('static', filename='js/camera.js', v=camera_script_version) }}"></script>
-
 </body>
 </html>
