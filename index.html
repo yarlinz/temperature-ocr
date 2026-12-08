@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Исследовательский проект по автоматизации температурного контроля пищевой продукции.">
+  <title>О проекте · Температурный контроль</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html">Контроль температуры</a>
+      <nav aria-label="Разделы сайта"><a href="index.html" aria-current="page">О проекте</a><a href="economics.html">Экономика</a><a href="accuracy.html">Точность OCR</a><a href="comparison.html">Приборы</a><a href="simulation.html">Моделирование</a><a href="sources.html">Источники</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Исследовательский проект</p>
+    <h1>Температурный контроль пищевой продукции</h1>
+    <p class="lede">Веб-приложение считывает показание с дисплея пирометра, сверяет его с допуском для продукта и сохраняет замер в журнале.</p>
+    <div class="hero-actions"><a class="button primary" href="accuracy.html">Результаты OCR</a><a class="button secondary" href="economics.html">Рассчитать затраты</a></div>
+  </div>
+  <div class="hero-evidence">
+    <div class="evidence-top"><span>Пилотный прогон OCR</span><strong>19 кадров</strong></div>
+    <div class="evidence-count"><strong>11</strong><span>точных<br>автоматических чтений</span></div>
+    <div class="stack" aria-label="11 точных чтений и 8 ручных проверок"><span style="width:57.9%"></span><span style="width:42.1%"></span></div>
+    <div class="evidence-bottom"><span><i></i>11 точных</span><span><i></i>8 на проверку</span></div>
+    <p>Читаемые кадры вне опорного набора. Выборка использовалась при настройке.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="process">
+  <div class="section-head"><h2 id="process">Как проходит замер</h2><p>Для приёмки сырья и отгрузки готовой продукции.</p></div>
+  <ol class="process">
+    <li><strong>Выбор продукта</strong><span>Сотрудник видит диапазон, заданный для этой операции.</span></li>
+    <li><strong>Фото дисплея</strong><span>Можно сделать снимок или загрузить готовый. Сомнительное показание проверяет сотрудник.</span></li>
+    <li><strong>Запись в журнал</strong><span>Температура, результат сравнения и снимок доступны в календаре.</span></li>
+  </ol>
+</section>
+<section class="section" aria-labelledby="research">
+  <div class="section-head"><h2 id="research">Что исследуем</h2><p>Оцениваем точность переноса показания с прибора, затраты на внедрение и время работы сотрудника.</p></div>
+  <div class="study-grid">
+    <a class="study-card" href="economics.html"><strong>Экономика</strong><span>Сравнение расходов за первый год.</span></a>
+    <a class="study-card" href="accuracy.html"><strong>Точность OCR</strong><span>Пилотные результаты и методика проверки.</span></a>
+    <a class="study-card" href="comparison.html"><strong>Сравнение приборов</strong><span>Характеристики, карточки моделей и цены.</span></a>
+    <a class="study-card" href="simulation.html"><strong>Моделирование</strong><span>Очередь и загрузка сотрудников в трёх сценариях.</span></a>
+    <a class="study-card" href="sources.html"><strong>Источники</strong><span>Документация, нормативные материалы и исходный код.</span></a>
+  </div>
+</section>
+<section class="section conclusion"><h2>Промежуточный вывод</h2><p>Пилот показал, что OCR может перенести часть показаний в журнал автоматически. Следующий шаг — проверить точность и время работы на новых снимках и реальных замерах приёмки.</p></section>
+  </main>
+  <footer class="site-footer shell"><span>Температурный контроль пищевой продукции</span><a href="sources.html">Источники и код</a></footer>
+</body>
+</html>

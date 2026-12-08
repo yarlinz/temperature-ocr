@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Исследовательский проект по автоматизации температурного контроля пищевой продукции.">
+  <title>Точность OCR · Температурный контроль</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html">Контроль температуры</a>
+      <nav aria-label="Разделы сайта"><a href="index.html">О проекте</a><a href="economics.html">Экономика</a><a href="accuracy.html" aria-current="page">Точность OCR</a><a href="comparison.html">Приборы</a><a href="simulation.html">Моделирование</a><a href="sources.html">Источники</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+<section class="intro"><p class="eyebrow">Точность OCR</p><h1>Как часто приложение считывает дисплей</h1><p class="lede">Сравниваем число на экране пирометра с числом, которое распознало приложение.</p></section>
+<section class="panel prose"><h2>Результаты пилотного прогона</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица результатов OCR"><table><thead><tr><th scope="col">Набор и версия</th><th scope="col">Кадры</th><th scope="col">Точно</th><th scope="col">На проверку</th><th scope="col">Ошибки OCR</th></tr></thead><tbody>
+<tr><th scope="row">Читаемые · первая версия</th><td>19</td><td>6</td><td>13</td><td>0</td></tr>
+<tr><th scope="row">Читаемые · до повторной обработки</th><td>19</td><td>9</td><td>10</td><td>0</td></tr>
+<tr class="table-highlight"><th scope="row">Читаемые · после повторной обработки</th><td>19</td><td>11</td><td>8</td><td>0</td></tr>
+<tr><th scope="row">Опорные кадры</th><td>3</td><td>3</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">Нечитаемые кадры</th><td>2</td><td>0</td><td>2</td><td>0</td></tr>
+</tbody></table></div>
+<p class="muted">Первые три строки — повторные прогоны одних и тех же 19 кадров. Этот набор использовался при настройке. Медианное время обработки после повторной предобработки составило 1,50 с на компьютере разработки без учёта передачи фото.</p><a href="data/ocr-pilot.csv" download>Скачать результаты пилота в CSV</a></section>
+<section class="section"><div class="section-head"><h2>Калькулятор результатов</h2><p>По умолчанию подставлен пилотный прогон на 19 читаемых кадрах.</p></div>
+<div class="calculator" data-calculator="accuracy">
+<form class="panel fields" aria-label="Результаты испытаний">
+<label>Всего кадров<input name="shots" type="number" min="1" max="100000" step="1" value="19" required></label>
+<label>Отправлено на ручную проверку<input name="review" type="number" min="0" max="100000" step="1" value="8" required></label>
+<label>Ошибочных автоматических чтений<input name="wrong" type="number" min="0" max="100000" step="1" value="0" required></label>
+</form>
+<section class="panel calculation" aria-live="polite"><h3>Точные автоматические чтения</h3><p class="form-message" data-error hidden>Число ошибок и ручных проверок в сумме должно быть не больше числа кадров.</p><div data-results>
+<div class="ring-layout"><div class="ring" data-ring><strong data-share>57,9%</strong></div><div><p><strong data-correct>11</strong> прочитано точно</p><p><strong data-reviewed>8</strong> на ручную проверку</p><p><strong data-wrong>0</strong> ошибочных чтений</p></div></div>
+<p class="muted">Доля точных среди кадров, где выдан автоматический ответ — <strong data-accepted-share>100%</strong>.</p>
+</div></section>
+</div></section>
+<section class="section panel prose"><h2>Следующий этап · 100 новых фотографий</h2><p>Соберём отдельные снимки при разном освещении, расстоянии и наклоне камеры, включая реальные отрицательные показания. Для каждого кадра запишем показание прибора, ответ OCR, абсолютную ошибку и решение о ручной проверке.</p><p>Для сравнения физической точности приборов потребуется отдельная проверка с эталоном.</p><a href="data/ocr-study-template.csv" download>Скачать шаблон протокола</a></section>
+  </main>
+  <footer class="site-footer shell"><span>Температурный контроль пищевой продукции</span><a href="sources.html">Источники и код</a></footer>
+</body>
+</html>

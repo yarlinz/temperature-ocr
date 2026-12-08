@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Исследовательский проект по автоматизации температурного контроля пищевой продукции.">
+  <title>Моделирование · Температурный контроль</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html">Контроль температуры</a>
+      <nav aria-label="Разделы сайта"><a href="index.html">О проекте</a><a href="economics.html">Экономика</a><a href="accuracy.html">Точность OCR</a><a href="comparison.html">Приборы</a><a href="simulation.html" aria-current="page">Моделирование</a><a href="sources.html">Источники</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+<section class="intro"><p class="eyebrow">Имитационное моделирование</p><h1>Очередь на температурном контроле</h1><p class="lede">Сравните три процесса при одинаковом потоке поставок и числе сотрудников.</p></section>
+<section class="panel prose"><h2>Расчётный пример</h2><p>Заявки поступают через равные интервалы и ждут первого свободного сотрудника. Параметры обслуживания заданы для демонстрации. Результаты реальных замеров и прогона AnyLogic ещё предстоит добавить.</p></section>
+<div class="calculator simulation" data-calculator="simulation">
+  <form class="panel fields" aria-label="Параметры моделирования">
+    <label>Число заявок<input name="jobs" type="number" min="1" max="2000" step="1" value="60" required></label>
+    <label>Сотрудников<input name="staff" type="number" min="1" max="50" step="1" value="2" required></label>
+    <label>Интервал между заявками, с<input name="interval" type="number" min="1" max="3600" step="1" value="35" required></label>
+    <label>Замер с бумажным журналом, с<input name="paper" type="number" min="1" max="3600" step="1" value="85" required></label>
+    <label>Замер с ручным вводом, с<input name="digital" type="number" min="1" max="3600" step="1" value="65" required></label>
+    <label>Замер с OCR и проверкой, с<input name="ocr" type="number" min="1" max="3600" step="1" value="50" required></label>
+  </form>
+  <section class="panel calculation" aria-live="polite">
+    <h2>Время ожидания</h2><p class="form-message" data-error hidden>Введите целые значения в допустимом диапазоне.</p>
+    <div data-results>
+      <div class="bar-item" data-scenario="paper"><div><span>Бумажный журнал</span><strong data-wait></strong></div><div class="bar-track"><span data-wait-bar></span></div><small data-details></small></div>
+      <div class="bar-item" data-scenario="digital"><div><span>Ручной ввод в приложение</span><strong data-wait></strong></div><div class="bar-track"><span data-wait-bar></span></div><small data-details></small></div>
+      <div class="bar-item" data-scenario="ocr"><div><span>OCR с проверкой</span><strong data-wait></strong></div><div class="bar-track"><span class="teal" data-wait-bar></span></div><small data-details></small></div>
+      <p class="muted">Указано среднее время ожидания до начала обслуживания. Загрузка рассчитана от первой заявки до завершения последней для каждого сценария.</p>
+    </div>
+  </section>
+</div>
+<section class="section panel prose"><h2>План исследования в AnyLogic</h2><p>Использовать один поток заявок и одинаковое число сотрудников. Подставить распределения времени по контрольным замерам. Для OCR учитывать повторную съёмку и ручную проверку. Публиковать графики с параметрами эксперимента.</p><a href="models/README.md">Открыть схему модели и список метрик</a></section>
+  </main>
+  <footer class="site-footer shell"><span>Температурный контроль пищевой продукции</span><a href="sources.html">Источники и код</a></footer>
+</body>
+</html>

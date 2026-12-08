@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Исследовательский проект по автоматизации температурного контроля пищевой продукции.">
+  <title>Экономика · Температурный контроль</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="index.html">Контроль температуры</a>
+      <nav aria-label="Разделы сайта"><a href="index.html">О проекте</a><a href="economics.html" aria-current="page">Экономика</a><a href="accuracy.html">Точность OCR</a><a href="comparison.html">Приборы</a><a href="simulation.html">Моделирование</a><a href="sources.html">Источники</a></nav>
+    </div>
+  </header>
+  <main class="shell" id="content">
+<section class="intro"><p class="eyebrow">Экономика</p><h1>Сколько стоит внедрение</h1><p class="lede">Измените параметры, чтобы сравнить закупку оборудования с запуском OCR за первый год.</p></section>
+<div class="calculator" data-calculator="economics">
+  <form class="panel fields" aria-label="Параметры расчёта">
+    <label>Рабочих мест<input name="places" type="number" min="1" max="10000" step="1" value="3" required></label>
+    <label>Цена нового прибора, ₽<input name="device" type="number" min="0" max="100000000" step="1" value="11748" required></label>
+    <label>Хостинг в месяц, ₽<input name="hosting" type="number" min="0" max="100000000" step="1" value="500" required></label>
+    <label>Разработка и внедрение, ₽<input name="setup" type="number" min="0" max="100000000" step="1" value="5000" required></label>
+  </form>
+  <section class="panel calculation" aria-live="polite">
+    <h2>Затраты за первый год</h2>
+    <p class="form-message" data-error hidden>Введите целые значения в допустимом диапазоне.</p>
+    <div data-results>
+      <div class="bar-item"><div><span>Закупка приборов</span><strong data-device-cost>35 244 ₽</strong></div><div class="bar-track"><span data-device-bar></span></div></div>
+      <div class="bar-item"><div><span>Внедрение OCR</span><strong data-ocr-cost>11 000 ₽</strong></div><div class="bar-track"><span class="teal" data-ocr-bar></span></div></div>
+      <div class="calculation-totals"><div><span data-difference-label>Экономия</span><strong data-difference>24 244 ₽</strong></div><div><span>Изменение затрат</span><strong data-percent>−68,8%</strong></div></div>
+    </div>
+  </section>
+</div>
+<section class="section panel prose"><h2>Допущения</h2><ul><li>В сценарии OCR смартфоны и обычные пирометры уже есть.</li><li>Исходные суммы демонстрационные. 11 748 ₽ — пример цены в калькуляторе.</li><li>Первый вариант включает закупку приборов. Второй включает внедрение и 12 месяцев хостинга.</li><li>Сопровождение, поверка и трудозатраты не входят в этот расчёт.</li></ul></section>
+  </main>
+  <footer class="site-footer shell"><span>Температурный контроль пищевой продукции</span><a href="sources.html">Источники и код</a></footer>
+</body>
+</html>
